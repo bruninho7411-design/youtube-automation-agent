@@ -33,6 +33,7 @@ class SystemTest {
       { name: 'Production Readiness Gate', test: () => this.testProductionReadinessGate() },
       { name: 'Durable Multi-Provider Video Generation', test: () => this.testVideoProviderLayer() },
       { name: 'Scene Repair Studio', test: () => this.testSceneRepairStudio() },
+      { name: 'Professional Editor Bridge (opt-in)', test: () => this.testProfessionalEditorBridge() },
       { name: 'Narration Reliability and Recovery', test: () => this.testNarrationReliability() },
       { name: 'Shorts Repurposing Studio', test: () => this.testShortsRepurposingStudio() },
       { name: 'Research and Provenance Desk', test: () => this.testProvenanceDesk() },
@@ -182,6 +183,25 @@ class SystemTest {
     await db.executeQuery('DELETE FROM automation_events WHERE event_type = ?', ['test_event']);
     await db.close();
     this.logger.info('Automation events table test completed successfully');
+  }
+
+  async testProfessionalEditorBridge() {
+    const editor = require('./utils/professional-editor');
+    const hostile = 'clip; rm -rf ~ && echo "$(whoami)".mp4';
+    const { cmd, args } = editor.buildArgs('auto', { input: hostile, projectDir: 'proj dir', profile: 'shorts-vertical', sfx: ['3.2=a b.wav'], draft: true });
+    if (!cmd || args[args.indexOf('-m') + 1] !== 'pve' || args[args.indexOf('-m') + 2] !== 'auto') {
+      throw new Error('bridge built an unexpected command line');
+    }
+    if (args[args.length - 1] !== hostile) throw new Error('input path must be passed as ONE untouched argument (no shell)');
+    if (!args.includes('--draft') || args[args.indexOf('--sfx') + 1] !== '3.2=a b.wav') throw new Error('options not forwarded');
+    let refused = false;
+    try {
+      await editor.editVideo({ input: 'same.mp4', projectDir: 'p', outputPath: 'same.mp4' });
+    } catch (error) {
+      refused = /over its source/.test(error.message);
+    }
+    if (!refused) throw new Error('bridge must refuse to overwrite the source video');
+    return { installed: editor.isInstalled() };
   }
 
   async testActivationMetrics() {

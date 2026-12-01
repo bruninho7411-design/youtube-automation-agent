@@ -1,0 +1,46 @@
+{
+  "planner": {
+    "fillers": {
+      "en": ["um", "uh", "uhm", "umm", "er", "erm", "ah", "hmm", "mm", "mhm"],
+      "pt": ["é", "ééé", "eh", "ehh", "hum", "hm", "hmm", "ahn", "ãh", "ãã", "uh", "uhm", "humm", "né"],
+      "es": ["eh", "ehh", "este", "mm", "hmm", "ah", "pues"]
+    },
+    "ambiguous_fillers": {"en": ["like", "so", "basically", "actually"], "pt": ["tipo", "então", "assim", "ó", "bom", "bem", "olha"], "es": ["bueno", "o sea"]},
+    "pause": {"natural_max": 0.45, "sentence_keep": 0.42, "clause_keep": 0.22, "mid_keep": 0.16,
+              "join_keep_sentence": 0.34, "join_keep_other": 0.10,
+              "dramatic_keep": 0.85, "dramatic_emphasis_z": 1.3,
+              "dead_air_over": 1.2, "dead_air_keep": 0.5},
+    "cut": {"lead_in": 0.07, "lead_out": 0.10, "head_pad": 0.10, "tail_pad": 0.35,
+            "voiced_margin_db": 10.0, "voiced_frac": 0.30, "close_gap_s": 0.08,
+            "snap_search_s": 0.06, "min_clip_s": 0.35, "audio_xfade_s": 0.012},
+    "repeat": {"similarity": 0.78, "min_words": 3, "max_phrase_gap_s": 3.0, "window_s": 30.0},
+    "verbatim_prompt": {"pt": "Hum... é... então, é, eu, eu acho que, hum, tipo, né? Eh... ahn... sim.", "en": "Um, uh, so, like, I I think, uh, you know, hmm... yeah.", "es": "Eh... este... bueno, o sea, eh, pues, mm... sí."},
+    "acoustic_filler": {"enabled": true, "min_s": 0.18, "max_s": 1.2, "min_above_floor_db": 12.0},
+    "zoom": {"enabled": true, "max": 1.12, "min": 1.04, "min_spacing_s": 5.5, "ease_in_s": 0.40, "ease_out_s": 0.50,
+             "hold_max_s": 2.8, "min_clip_for_zoom_s": 1.6, "per_min_max": 5, "emphasis_z": 1.25,
+             "jumpcut_punch": 1.07, "jumpcut_punch_enabled": true, "jumpcut_punch_max_ratio": 0.5},
+    "sfx": {"enabled": true, "per_min_max": 3, "min_gap_s": 9.0, "gain_db": -16.0}
+  },
+  "captions": {
+    "enabled": true, "font": "Arial", "bold": true, "size_frac": 0.058, "max_chars_line": 22, "max_lines": 2,
+    "max_cue_s": 2.4, "min_cue_s": 0.45, "max_cps": 21, "break_gap_s": 0.35, "position": "lower_third",
+    "primary": "FFFFFF", "active": "FFD400", "outline": "000000", "outline_frac": 0.006, "shadow_frac": 0.003,
+    "safe": {"left": 0.07, "right": 0.07, "top": 0.08, "bottom": 0.20},
+    "uppercase": false, "highlight": "active_word", "low_conf_prob": 0.55
+  },
+  "visual": {
+    "reframe": {"smooth_s": 0.9, "deadzone": 0.06, "headroom": 0.38, "max_speed_per_s": 0.35},
+    "supersample": 1.5, "color": {"auto": true, "max_gamma": 0.18, "max_contrast": 0.10, "max_wb": 0.06}
+  },
+  "audio": {
+    "denoise": "auto", "highpass_hz": 80, "presence_db": 2.0, "deess": true,
+    "comp": {"threshold_db": -20, "ratio": 2.6, "attack_ms": 12, "release_ms": 140, "makeup_db": 3},
+    "music": {"rel_lufs": -11.0, "duck_threshold": 0.03, "duck_ratio": 4, "duck_attack_ms": 15, "duck_release_ms": 450,
+              "fade_in_s": 1.0, "fade_out_s": 2.0},
+    "target_lufs": -14.0, "true_peak_db": -1.5
+  },
+  "render": {"encoder": "auto", "crf": 17, "preset": "slow", "nvenc_cq": 19, "audio_bitrate": "256k", "draft_scale": 0.5},
+  "review": {"max_attempts": 3, "max_zoom": 1.2, "max_zoom_speed_per_s": 0.30, "loudness_tol_lu": 1.0,
+             "min_voice_over_music_db": 14.0, "max_sfx_per_min": 4, "min_bits_per_pixel": 0.035,
+             "cut_click_db": 12.0, "max_cps": 22.0, "caption_sync_tol_s": 0.12}
+}

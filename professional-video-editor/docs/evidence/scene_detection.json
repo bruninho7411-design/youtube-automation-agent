@@ -1,0 +1,68 @@
+{
+ "truth": [
+  {
+   "t": 3.0,
+   "kind": "jump"
+  },
+  {
+   "t": 5.6,
+   "kind": "jump"
+  },
+  {
+   "t": 7.2,
+   "kind": "hard"
+  },
+  {
+   "t": 11.2,
+   "kind": "hard"
+  }
+ ],
+ "PySceneDetect Content thr=27.0": {
+  "found": 4,
+  "true_positive": 4,
+  "of": 4,
+  "hard_found": 2,
+  "jump_found": 2,
+  "false_positive": 0
+ },
+ "PySceneDetect Content thr=15.0": {
+  "found": 4,
+  "true_positive": 4,
+  "of": 4,
+  "hard_found": 2,
+  "jump_found": 2,
+  "false_positive": 0
+ },
+ "PySceneDetect Content thr=10.0": {
+  "found": 6,
+  "true_positive": 4,
+  "of": 4,
+  "hard_found": 2,
+  "jump_found": 2,
+  "false_positive": 2
+ },
+ "ffmpeg select scene>0.3": {
+  "found": 1,
+  "true_positive": 1,
+  "of": 4,
+  "hard_found": 0,
+  "jump_found": 1,
+  "false_positive": 0
+ },
+ "ffmpeg select scene>0.1": {
+  "found": 4,
+  "true_positive": 4,
+  "of": 4,
+  "hard_found": 2,
+  "jump_found": 2,
+  "false_positive": 0
+ },
+ "ffmpeg select scene>0.05": {
+  "found": 4,
+  "true_positive": 4,
+  "of": 4,
+  "hard_found": 2,
+  "jump_found": 2,
+  "false_positive": 0
+ }
+}

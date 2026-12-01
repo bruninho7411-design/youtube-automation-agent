@@ -1,0 +1,22 @@
+{
+ "fw:small": {
+  "words_truth": 51,
+  "matched": 46,
+  "start_err_ms_median": 304,
+  "start_err_ms_p90": 398,
+  "end_err_ms_median": 138,
+  "end_err_ms_p90": 223,
+  "within_100ms_start_%": 2,
+  "seconds": 12.0
+ },
+ "wx:small": {
+  "words_truth": 51,
+  "matched": 47,
+  "start_err_ms_median": 42,
+  "start_err_ms_p90": 116,
+  "end_err_ms_median": 53,
+  "end_err_ms_p90": 88,
+  "within_100ms_start_%": 87,
+  "seconds": 40.7
+ }
+}

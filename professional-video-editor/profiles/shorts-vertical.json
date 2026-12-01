@@ -1,0 +1,33 @@
+{
+ "name": "shorts-vertical",
+ "output": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "planner": {
+  "zoom": {
+   "per_min_max": 7,
+   "min_spacing_s": 4.0
+  },
+  "pause": {
+   "sentence_keep": 0.34,
+   "clause_keep": 0.16,
+   "dead_air_keep": 0.4
+  }
+ },
+ "captions": {
+  "size_frac": 0.052,
+  "max_chars_line": 18,
+  "safe": {
+   "left": 0.08,
+   "right": 0.12,
+   "top": 0.1,
+   "bottom": 0.24
+  }
+ },
+ "audio": {
+  "target_lufs": -14.0
+ },
+ "platform": "shorts"
+}

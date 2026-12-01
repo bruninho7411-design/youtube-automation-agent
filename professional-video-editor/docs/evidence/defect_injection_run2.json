@@ -1,0 +1,133 @@
+{
+  "music_masks_voice": {
+    "injected": "music mixed only 3 LU under the voice, ducking disabled",
+    "attempts": [
+      {
+        "attempt": 0,
+        "verdict": "fail",
+        "issues": [
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "music_masks_voice",
+            "high",
+            "during speech the voice is only 3.5 dB above the music (need 14.0)"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.1s ['três']"
+          ]
+        ],
+        "render_s": 42.7,
+        "fixes": [
+          "music -11.5 dB"
+        ]
+      },
+      {
+        "attempt": 1,
+        "verdict": "warn",
+        "issues": [
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.1s ['três']"
+          ]
+        ],
+        "render_s": 40.5
+      }
+    ],
+    "final_verdict": "warn",
+    "final_issues": [
+      "caption_too_fast",
+      "caption_proofread"
+    ],
+    "seconds": 115
+  },
+  "caption_outside_safe_area": {
+    "injected": "caption font enlarged to 9.5 % of height",
+    "attempts": [
+      {
+        "attempt": 0,
+        "verdict": "fail",
+        "issues": [
+          [
+            "caption_outside_safe_area",
+            "high",
+            "1/15 sampled cues leave the safe area (first at 0.8s, box (0, 1125, 1079, 1426))"
+          ],
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.1s ['três']"
+          ]
+        ],
+        "render_s": 42.3,
+        "fixes": [
+          "caption font x0.753 (size 0.0715)"
+        ]
+      },
+      {
+        "attempt": 1,
+        "verdict": "fail",
+        "issues": [
+          [
+            "caption_outside_safe_area",
+            "high",
+            "1/15 sampled cues leave the safe area (first at 0.8s, box (0, 1208, 1044, 1435))"
+          ],
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.1s ['três']"
+          ]
+        ],
+        "render_s": 42.7,
+        "fixes": [
+          "caption font x0.778 (size 0.0556)"
+        ]
+      },
+      {
+        "attempt": 2,
+        "verdict": "warn",
+        "issues": [
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.1s ['três']"
+          ]
+        ],
+        "render_s": 36.6
+      }
+    ],
+    "final_verdict": "warn",
+    "final_issues": [
+      "caption_too_fast",
+      "caption_proofread"
+    ],
+    "seconds": 161
+  }
+}

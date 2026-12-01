@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added `professional-video-editor/` (Python package `pve` + Claude skill): editorial video editing of raw footage with a measured-silence cut planner, disfluency/retake removal, whisperX-aligned word captions, face-follow reframing, eased zooms, adaptive denoise, ducked music, and an objective post-render reviewer with a bounded repair loop; local only, opt-in, source files never modified. See `professional-video-editor/docs/AUDIT.md` and `BENCHMARKS.md`
+- Added the opt-in `utils/professional-editor.js` bridge (shell-free; refuses to overwrite its source) with a system test; the existing pipeline does not call it
 - Refreshed provider defaults and selectors: OpenAI GPT-6.1 Sol (with GPT-6 Astra and Luna), Gemini 3.8 Flash (with Gemini 4 Argon), MiMo V2.6, GLM-5.3 Flash, Claude Fable 5.1, and the current OpenRouter catalog
 - Added DeepSeek (`DEEPSEEK_API_KEY`) and MiniMax M3 text (`MINIMAX_TEXT_API_KEY`) as text providers; the existing `MINIMAX_API_KEY` still only enables MiniMax H3 video
 - Moved Gemini Omni video to `gemini-omni-1.1-flash` and Gemini narration to `gemini-3.8-flash-tts` ahead of Google's shutdown of the preview models

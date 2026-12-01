@@ -1,0 +1,31 @@
+{
+ "noisy_input": {
+  "si_sdr_db": 12.0,
+  "residual_floor_dbfs": -33.9
+ },
+ "afftdn nr14": {
+  "si_sdr_db": 12.35,
+  "residual_floor_dbfs": -34.3,
+  "seconds": 0.74
+ },
+ "afftdn nr24": {
+  "si_sdr_db": 12.35,
+  "residual_floor_dbfs": -34.3,
+  "seconds": 0.81
+ },
+ "anlmdn": {
+  "si_sdr_db": 12.0,
+  "residual_floor_dbfs": -33.9,
+  "seconds": 2.54
+ },
+ "highpass80+afftdn nr14": {
+  "si_sdr_db": 3.28,
+  "residual_floor_dbfs": -35.1,
+  "seconds": 0.82
+ },
+ "DeepFilterNet3 (deep-filter 0.5.6)": {
+  "si_sdr_db": 16.76,
+  "residual_floor_dbfs": -65.1,
+  "seconds": 10.91
+ }
+}

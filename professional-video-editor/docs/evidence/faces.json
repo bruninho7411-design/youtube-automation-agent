@@ -1,0 +1,41 @@
+{
+ "webcam A (1080p, real face)": {
+  "yunet": {
+   "detect_%": 100,
+   "jitter(median step, frac of frame)": 0.0081,
+   "seconds": 1.73
+  },
+  "mediapipe_blazeface": {
+   "detect_%": 100,
+   "jitter(median step, frac of frame)": 0.0067,
+   "seconds": 1.18
+  },
+  "mean_IoU_between": 0.6
+ },
+ "webcam B (1080p, real face)": {
+  "yunet": {
+   "detect_%": 100,
+   "jitter(median step, frac of frame)": 0.0059,
+   "seconds": 1.69
+  },
+  "mediapipe_blazeface": {
+   "detect_%": 100,
+   "jitter(median step, frac of frame)": 0.0058,
+   "seconds": 1.52
+  },
+  "mean_IoU_between": 0.61
+ },
+ "green-screen silhouette (no face, negative control)": {
+  "yunet": {
+   "detect_%": 0,
+   "jitter(median step, frac of frame)": null,
+   "seconds": 3.3
+  },
+  "mediapipe_blazeface": {
+   "detect_%": 70,
+   "jitter(median step, frac of frame)": 0.0054,
+   "seconds": 1.7
+  },
+  "mean_IoU_between": null
+ }
+}

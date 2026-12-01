@@ -1,0 +1,37 @@
+{
+ "input": {
+  "noise_floor_db": -64.8,
+  "speech_level_db": -18.9,
+  "snr_db": 46.0,
+  "speech_band_LSD_db": 0.0,
+  "seconds": 0
+ },
+ "afftdn nr14": {
+  "noise_floor_db": -65.7,
+  "speech_level_db": -19.6,
+  "snr_db": 46.1,
+  "speech_band_LSD_db": 10.38,
+  "seconds": 0.2
+ },
+ "afftdn nr24": {
+  "noise_floor_db": -65.7,
+  "speech_level_db": -19.6,
+  "snr_db": 46.1,
+  "speech_band_LSD_db": 10.38,
+  "seconds": 0.17
+ },
+ "anlmdn": {
+  "noise_floor_db": -72.0,
+  "speech_level_db": -19.1,
+  "snr_db": 52.9,
+  "speech_band_LSD_db": 6.78,
+  "seconds": 0.74
+ },
+ "DeepFilterNet3": {
+  "noise_floor_db": -74.8,
+  "speech_level_db": -20.3,
+  "snr_db": 54.5,
+  "speech_band_LSD_db": 11.22,
+  "seconds": 3.42
+ }
+}

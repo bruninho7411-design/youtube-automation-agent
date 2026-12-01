@@ -139,6 +139,10 @@ The three problems people hit most:
 
 Questions and setup help go in [Discussions](https://github.com/darkzOGx/youtube-automation-agent/discussions).
 
+## Professional video editor (optional)
+
+`professional-video-editor/` edits *raw footage* the way a human editor would (semantic cuts, word-synced captions, face-follow reframing, voice mastering, self-review) and runs fully locally. It is not part of the default pipeline; see `professional-video-editor/README.md` and `SKILL.md`, and call it from Node through `utils/professional-editor.js`.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for ground rules, project structure, and how to add a provider. Short version: one focused concern per PR, no lockfile churn, lint and tests must pass. Issues are for bugs.

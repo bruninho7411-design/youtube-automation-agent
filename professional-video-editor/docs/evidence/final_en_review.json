@@ -1,0 +1,174 @@
+{
+  "verdict": "warn",
+  "metrics": {
+    "bits_per_pixel": 0.0506,
+    "loudness": {
+      "lufs": -14.52,
+      "true_peak": -5.1,
+      "lra": 3.3,
+      "threshold": -24.73
+    },
+    "clipped_samples": 0,
+    "noise_floor_db": -42.9,
+    "caption_boxes_checked": 11,
+    "output_face_rate": 1.0,
+    "sfx_per_min": 0.0,
+    "review_alignment": "whisperx",
+    "asr_words": 80,
+    "caption_words": 79,
+    "asr_match_ratio": 0.994,
+    "caption_offset_median_s": 0.006,
+    "caption_offset_p90_s": 0.021,
+    "ffmpeg_skill_check": {
+      "status": "completed",
+      "output": null,
+      "dry_run": false,
+      "verified": false,
+      "commands": 1,
+      "lossless": false,
+      "platform": "youtube",
+      "checks": [
+        {
+          "check": "duration",
+          "status": "PASS",
+          "value": "30.47s",
+          "expected": "<= 43200s",
+          "fix": "choose what to keep with cut.py, or explicitly retime with fit.py --duration N --method speed",
+          "reason": "",
+          "kind": "judgement",
+          "basis": "guidance"
+        },
+        {
+          "check": "aspect",
+          "status": "PASS",
+          "value": "16:9",
+          "expected": "16:9/9:16/1:1/4:3",
+          "fix": "fit.py --aspect 16:9 --fit pad (keeps everything, adds bars) or crop (fills the frame, loses the edges: check the subject with look.py)",
+          "reason": "",
+          "kind": "judgement",
+          "basis": "requirement"
+        },
+        {
+          "check": "resolution",
+          "status": "PASS",
+          "value": "1920x1080",
+          "expected": "short side >= 720",
+          "fix": "upscaling will not add detail; re-export from the master",
+          "reason": "",
+          "kind": "judgement",
+          "basis": "requirement"
+        },
+        {
+          "check": "fps",
+          "status": "PASS",
+          "value": "30",
+          "expected": "<= 60",
+          "fix": "fit.py --fps 30 (drops half the frames of 60 fps motion; fine for talking heads, visible on sports/gaming)",
+          "reason": "",
+          "kind": "judgement",
+          "basis": "requirement"
+        },
+        {
+          "check": "vfr",
+          "status": "PASS",
+          "value": "constant",
+          "expected": "constant",
+          "fix": "fit.py --fps N (any re-encode conforms it)",
+          "reason": "",
+          "kind": "format",
+          "basis": "requirement"
+        },
+        {
+          "check": "video codec",
+          "status": "PASS",
+          "value": "h264",
+          "expected": "h264/hevc/prores/av1/vp9",
+          "fix": "export.py --preset youtube",
+          "reason": "",
+          "kind": "format",
+          "basis": "requirement"
+        },
+        {
+          "check": "colour",
+          "status": "PASS",
+          "value": "bt709/bt709",
+          "expected": "bt709/bt709 tagged (or HDR)",
+          "fix": "",
+          "reason": "",
+          "kind": "format",
+          "basis": "requirement"
+        },
+        {
+          "check": "file size",
+          "status": "PASS",
+          "value": "12.4 MB",
+          "expected": "<= 262144 MB",
+          "fix": "export.py --crf 24 or lower resolution",
+          "reason": "",
+          "kind": "format",
+          "basis": "guidance"
+        },
+        {
+          "check": "audio",
+          "status": "PASS",
+          "value": "aac 2ch 48000Hz",
+          "expected": "present",
+          "fix": "",
+          "reason": "",
+          "kind": "format",
+          "basis": "requirement"
+        },
+        {
+          "check": "subtitles",
+          "status": "WARN",
+          "value": "none",
+          "expected": ">= 1 language-tagged subtitle track",
+          "fix": "caption.py video.mp4 --mode mux --srt subs.srt:en -o video_subs.mkv (streams are copied)",
+          "reason": "subtitles are optional, but they are the cheapest accessibility win a delivery has",
+          "kind": "format",
+          "basis": "requirement"
+        },
+        {
+          "check": "loudness",
+          "status": "PASS",
+          "value": "-14.5 LUFS",
+          "expected": "-14 ± 2 LUFS",
+          "fix": "loudness.py -I -14 for speech or music; leave ambience/near-silence (<= -40 LUFS) alone and say so",
+          "reason": "",
+          "kind": "judgement",
+          "basis": "requirement"
+        },
+        {
+          "check": "true peak",
+          "status": "PASS",
+          "value": "-5.1 dBTP",
+          "expected": "<= -1 dBTP (+0.1 dB tolerance)",
+          "fix": "loudness.py --tp -1",
+          "reason": "",
+          "kind": "judgement",
+          "basis": "requirement"
+        }
+      ],
+      "failed": 0,
+      "warnings": 1,
+      "ok": true,
+      "input_identity": {
+        "size": 12973241,
+        "mtime_ns": 1796158847101139176
+      }
+    },
+    "contact_sheet": "/tmp/claude-0/-home-user/b5b05485-36b0-5c76-9f0d-5c90092d4aad/scratchpad/final_en/render/review_contact_sheet.png"
+  },
+  "issues": [
+    {
+      "id": 1,
+      "kind": "caption_proofread",
+      "severity": "low",
+      "message": "1 cues contain low-confidence words (proofread): 24.4s ['slash']",
+      "t": null,
+      "fix": null,
+      "evidence": {}
+    }
+  ],
+  "video": "/tmp/claude-0/-home-user/b5b05485-36b0-5c76-9f0d-5c90092d4aad/scratchpad/final_en/output/final.mp4"
+}

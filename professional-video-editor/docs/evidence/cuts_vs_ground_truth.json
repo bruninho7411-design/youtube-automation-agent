@@ -1,0 +1,57 @@
+{
+ "pve(semantic)": {
+  "output_s": 22.12,
+  "wanted_speech_kept_%": 100.0,
+  "filler_removed_%": 91.0,
+  "retake_removed_%": 100.0,
+  "repeat_removed_%": 100.0,
+  "cut_edges": 12,
+  "edges_inside_speech": 1,
+  "dead_air_left_s": 0.44,
+  "natural_pause_kept_s_median": 0.32
+ },
+ "auto-editor(thr4%,margin0.2)": {
+  "output_s": 25.4,
+  "wanted_speech_kept_%": 100.0,
+  "filler_removed_%": 0.0,
+  "retake_removed_%": 0.0,
+  "repeat_removed_%": 0.0,
+  "cut_edges": 10,
+  "edges_inside_speech": 0,
+  "dead_air_left_s": 0.3,
+  "natural_pause_kept_s_median": 0.3
+ },
+ "auto-editor(thr1%)": {
+  "output_s": 26.2,
+  "wanted_speech_kept_%": 100.0,
+  "filler_removed_%": 0.0,
+  "retake_removed_%": 0.0,
+  "repeat_removed_%": 0.0,
+  "cut_edges": 4,
+  "edges_inside_speech": 0,
+  "dead_air_left_s": 0.4,
+  "natural_pause_kept_s_median": 0.5
+ },
+ "silencedetect(-35dB,0.3s)": {
+  "output_s": 22.49,
+  "wanted_speech_kept_%": 98.9,
+  "filler_removed_%": 1.0,
+  "retake_removed_%": 3.0,
+  "repeat_removed_%": 0.0,
+  "cut_edges": 14,
+  "edges_inside_speech": 4,
+  "dead_air_left_s": 0.0,
+  "natural_pause_kept_s_median": 0.0
+ },
+ "silencedetect(-40dB,0.5s)": {
+  "output_s": 22.57,
+  "wanted_speech_kept_%": 99.2,
+  "filler_removed_%": 1.0,
+  "retake_removed_%": 2.0,
+  "repeat_removed_%": 0.0,
+  "cut_edges": 14,
+  "edges_inside_speech": 2,
+  "dead_air_left_s": 0.0,
+  "natural_pause_kept_s_median": 0.0
+ }
+}

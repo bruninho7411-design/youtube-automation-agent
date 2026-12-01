@@ -1,0 +1,35 @@
+{
+ "name": "youtube-landscape",
+ "output": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "planner": {
+  "zoom": {
+   "per_min_max": 4,
+   "min_spacing_s": 7.0,
+   "max": 1.1
+  },
+  "pause": {
+   "sentence_keep": 0.5,
+   "clause_keep": 0.26,
+   "dead_air_keep": 0.6
+  }
+ },
+ "captions": {
+  "size_frac": 0.045,
+  "max_chars_line": 42,
+  "max_cue_s": 3.2,
+  "safe": {
+   "left": 0.08,
+   "right": 0.08,
+   "top": 0.06,
+   "bottom": 0.12
+  }
+ },
+ "audio": {
+  "target_lufs": -14.0
+ },
+ "platform": "youtube"
+}

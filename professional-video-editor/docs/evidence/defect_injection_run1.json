@@ -1,0 +1,354 @@
+{
+  "cut_in_word": {
+    "injected": "moved clip 2 in-point into the word 'segunda'",
+    "attempts": [
+      {
+        "attempt": 0,
+        "verdict": "fail",
+        "issues": [
+          [
+            "cut_in_speech",
+            "high",
+            "cut 2 at 7.77s lands on loud audio (-13 dB)"
+          ],
+          [
+            "cut_inside_word",
+            "high",
+            "clip 2 in-point 11.53s falls inside 'segunda' (11.41-11.69)"
+          ],
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.1s ['três']"
+          ]
+        ],
+        "render_s": 42.1,
+        "fixes": [
+          "cut 2: moved to the nearest silence (8.90/11.34)"
+        ]
+      },
+      {
+        "attempt": 1,
+        "verdict": "warn",
+        "issues": [
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.1s ['três']"
+          ]
+        ],
+        "render_s": 36.9
+      }
+    ],
+    "final_verdict": "warn",
+    "final_issues": [
+      "caption_too_fast",
+      "caption_proofread"
+    ],
+    "seconds": 114
+  },
+  "caption_desync": {
+    "injected": "captions delayed by 350 ms",
+    "attempts": [
+      {
+        "attempt": 0,
+        "verdict": "fail",
+        "issues": [
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "caption_desync",
+            "high",
+            "captions are -323 ms off the audio (p90 347 ms)"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.4s ['três']"
+          ]
+        ],
+        "render_s": 45.5,
+        "fixes": [
+          "captions shifted -323 ms"
+        ]
+      },
+      {
+        "attempt": 1,
+        "verdict": "warn",
+        "issues": [
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.1s ['três']"
+          ]
+        ],
+        "render_s": 54.2
+      }
+    ],
+    "final_verdict": "warn",
+    "final_issues": [
+      "caption_too_fast",
+      "caption_proofread"
+    ],
+    "seconds": 136
+  },
+  "music_masks_voice": {
+    "injected": "music mixed only 3 LU under the voice",
+    "attempts": [
+      {
+        "attempt": 0,
+        "verdict": "warn",
+        "issues": [
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.1s ['três']"
+          ]
+        ],
+        "render_s": 40.6
+      }
+    ],
+    "final_verdict": "warn",
+    "final_issues": [
+      "caption_too_fast",
+      "caption_proofread"
+    ],
+    "seconds": 58
+  },
+  "loudness_off": {
+    "injected": "master pushed +5 dB over target",
+    "attempts": [
+      {
+        "attempt": 0,
+        "verdict": "warn",
+        "issues": [
+          [
+            "loudness_off",
+            "medium",
+            "-11.4 LUFS, target -14.0"
+          ],
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "caption_text_mismatch",
+            "low",
+            "caption 'três' vs audio '3'"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.1s ['três']"
+          ]
+        ],
+        "render_s": 47.3,
+        "fixes": [
+          "gain trim -2.61 dB"
+        ]
+      },
+      {
+        "attempt": 1,
+        "verdict": "warn",
+        "issues": [
+          [
+            "loudness_off",
+            "medium",
+            "-12.4 LUFS, target -14.0"
+          ],
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "caption_text_mismatch",
+            "low",
+            "caption 'três' vs audio '3'"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.1s ['três']"
+          ]
+        ],
+        "render_s": 54.4,
+        "fixes": [
+          "gain trim -1.62 dB"
+        ]
+      },
+      {
+        "attempt": 2,
+        "verdict": "warn",
+        "issues": [
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "caption_text_mismatch",
+            "low",
+            "caption 'três' vs audio '3'"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.1s ['três']"
+          ]
+        ],
+        "render_s": 49.5
+      }
+    ],
+    "final_verdict": "warn",
+    "final_issues": [
+      "caption_too_fast",
+      "caption_text_mismatch",
+      "caption_proofread"
+    ],
+    "seconds": 209
+  },
+  "caption_outside_safe_area": {
+    "injected": "caption font enlarged to 9.5 % of height",
+    "attempts": [
+      {
+        "attempt": 0,
+        "verdict": "fail",
+        "issues": [
+          [
+            "caption_outside_safe_area",
+            "high",
+            "1/15 sampled cues leave the safe area (first at 0.8s, box (0, 1125, 1079, 1426))"
+          ],
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.1s ['três']"
+          ]
+        ],
+        "render_s": 43.4,
+        "fixes": [
+          "caption font x0.88"
+        ]
+      },
+      {
+        "attempt": 1,
+        "verdict": "fail",
+        "issues": [
+          [
+            "caption_outside_safe_area",
+            "high",
+            "1/15 sampled cues leave the safe area (first at 0.8s, box (0, 1164, 1079, 1430))"
+          ],
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.1s ['três']"
+          ]
+        ],
+        "render_s": 38.5,
+        "fixes": []
+      }
+    ],
+    "final_verdict": "fail",
+    "final_issues": [
+      "caption_outside_safe_area",
+      "caption_too_fast",
+      "caption_proofread"
+    ],
+    "seconds": 122
+  },
+  "sfx_excess": {
+    "injected": "7 sound effects in 22 s",
+    "attempts": [
+      {
+        "attempt": 0,
+        "verdict": "warn",
+        "issues": [
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "sfx_excess",
+            "medium",
+            "19.0 effects/min (max 4)"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.1s ['três']"
+          ]
+        ],
+        "render_s": 39.0,
+        "fixes": [
+          "dropped 6 sfx"
+        ]
+      },
+      {
+        "attempt": 1,
+        "verdict": "warn",
+        "issues": [
+          [
+            "caption_too_fast",
+            "low",
+            "2 cues exceed 22.0 chars/s"
+          ],
+          [
+            "caption_text_mismatch",
+            "low",
+            "caption 'três' vs audio '3'"
+          ],
+          [
+            "caption_proofread",
+            "low",
+            "1 cues contain low-confidence words (proofread): 0.1s ['três']"
+          ]
+        ],
+        "render_s": 42.6
+      }
+    ],
+    "final_verdict": "warn",
+    "final_issues": [
+      "caption_too_fast",
+      "caption_text_mismatch",
+      "caption_proofread"
+    ],
+    "seconds": 116
+  }
+}

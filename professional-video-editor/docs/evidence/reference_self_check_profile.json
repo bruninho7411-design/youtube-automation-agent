@@ -1,0 +1,160 @@
+{
+  "reference": {
+    "name": "self-check",
+    "source": "final.mp4",
+    "measured": {
+      "duration_s": 22.5,
+      "resolution": "1080x1920",
+      "fps": 30.0,
+      "shots": {
+        "hard": {
+          "cuts": 5,
+          "per_min": 13.3,
+          "asl_s": 3.74,
+          "median_s": 4.1,
+          "p10_s": 0.77,
+          "p90_s": 6.37
+        },
+        "incl_jump_cuts": {
+          "cuts": 8,
+          "per_min": 21.3,
+          "asl_s": 2.5,
+          "median_s": 2.07,
+          "p10_s": 1.01,
+          "p90_s": 4.1
+        }
+      },
+      "speech": {
+        "language": "pt",
+        "words": 70,
+        "wpm": 190.0,
+        "pause_gt_0.3s_per_min": 19.0,
+        "sentence_pause_median_s": 0.44,
+        "clause_pause_median_s": 0.25,
+        "longest_pause_s": 0.54
+      },
+      "face": {
+        "detection_rate": 1.0,
+        "face_height_frac_median": 0.296,
+        "face_center_x_median": 0.516,
+        "face_center_y_median": 0.353,
+        "zoom_events_per_min": 2.7,
+        "zoom_amp_median": 1.1,
+        "motion_x_std": 0.05
+      },
+      "captions": {
+        "present_ratio": 0.87,
+        "present": true,
+        "y_center_frac": 0.691,
+        "line_height_frac": 0.04,
+        "state_changes_per_s": 1.38,
+        "accent_hue_deg": 48,
+        "highlight_style": "word-by-word colour"
+      },
+      "audio": {
+        "lufs": -14.5,
+        "lra": 2.4,
+        "true_peak": -5.0,
+        "noise_floor_db": -45.9
+      },
+      "colour": {
+        "luma": 0.243,
+        "contrast_p2_p98": 0.941,
+        "warmth_r_over_g": 1.194,
+        "blue_over_g": 0.95
+      }
+    },
+    "notes": []
+  },
+  "planner": {
+    "pause": {
+      "sentence_keep": 0.44,
+      "clause_keep": 0.25,
+      "dead_air_keep": 0.3
+    },
+    "zoom": {
+      "per_min_max": 3,
+      "min_spacing_s": 12.0,
+      "max": 1.13,
+      "jumpcut_punch_enabled": true
+    }
+  },
+  "captions": {
+    "size_frac": 0.034,
+    "safe": {
+      "bottom": 0.27
+    },
+    "active": "FFCE0C"
+  },
+  "audio": {
+    "target_lufs": -14.5
+  },
+  "visual": {
+    "reframe": {
+      "headroom": 0.35
+    }
+  },
+  "measured": {
+    "duration_s": 22.5,
+    "resolution": "1080x1920",
+    "fps": 30.0,
+    "shots": {
+      "hard": {
+        "cuts": 5,
+        "per_min": 13.3,
+        "asl_s": 3.74,
+        "median_s": 4.1,
+        "p10_s": 0.77,
+        "p90_s": 6.37
+      },
+      "incl_jump_cuts": {
+        "cuts": 8,
+        "per_min": 21.3,
+        "asl_s": 2.5,
+        "median_s": 2.07,
+        "p10_s": 1.01,
+        "p90_s": 4.1
+      }
+    },
+    "speech": {
+      "language": "pt",
+      "words": 70,
+      "wpm": 190.0,
+      "pause_gt_0.3s_per_min": 19.0,
+      "sentence_pause_median_s": 0.44,
+      "clause_pause_median_s": 0.25,
+      "longest_pause_s": 0.54
+    },
+    "face": {
+      "detection_rate": 1.0,
+      "face_height_frac_median": 0.296,
+      "face_center_x_median": 0.516,
+      "face_center_y_median": 0.353,
+      "zoom_events_per_min": 2.7,
+      "zoom_amp_median": 1.1,
+      "motion_x_std": 0.05
+    },
+    "captions": {
+      "present_ratio": 0.87,
+      "present": true,
+      "y_center_frac": 0.691,
+      "line_height_frac": 0.04,
+      "state_changes_per_s": 1.38,
+      "accent_hue_deg": 48,
+      "highlight_style": "word-by-word colour"
+    },
+    "audio": {
+      "lufs": -14.5,
+      "lra": 2.4,
+      "true_peak": -5.0,
+      "noise_floor_db": -45.9
+    },
+    "colour": {
+      "luma": 0.243,
+      "contrast_p2_p98": 0.941,
+      "warmth_r_over_g": 1.194,
+      "blue_over_g": 0.95
+    }
+  },
+  "notes": []
+}
