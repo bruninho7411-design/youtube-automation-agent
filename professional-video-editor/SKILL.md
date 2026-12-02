@@ -37,6 +37,19 @@ Why each external tool was chosen or rejected, with measurements: `docs/AUDIT.md
    before declaring success; the reviewer measures, it does not see taste.
 8. **Hand-finish option:** `python -m pve edl --project P` writes a CMX3600 EDL for Premiere/Resolve.
 
+## Client profiles (persistent preferences)
+
+Client-specific rules live in `profiles/clients/<name>.json` and are loaded with `--profile clients/<name>`. They are read
+*in addition to* `config/default.json` and never change other profiles. **Before editing for a known client, read the
+profile's `rules` list aloud in your plan and follow it over any default in this file.**
+
+* `clients/dra-vanessa-natural` — naturalidade acima de retenção; nenhum filtro/grading/suavização/zoom; HDR do iPhone
+  convertido com branco de referência 203 nits (hable), uma única compressão com perda; falas completas; nas sequências de
+  organização, colocações em TEMPO REAL com câmera fixa e corte só na espera (como no reel de referência da Duda), sem
+  stop-motion e sem efeitos sonoros; título serifado creme-manteiga no estilo da referência. History: a first edit (52 s of a 5:22 take, mobius tone-map, colour balance, slow push) was rejected as
+  "cortado demais" and "rosto com filtro"; measured skin texture was 0.6× of a faithful conversion. Re-read
+  `docs/CLIENT_NOTES_dra-vanessa.md` before her next video.
+
 ## Reference style
 
 `python -m pve reference REF.mp4 --name creator-x` measures cut rhythm, pauses, zoom activity, caption look,
@@ -44,6 +57,10 @@ loudness, bed music/SFX density, colour and writes `profiles/learned/creator-x.j
 `--reference-profile`. It never copies footage; weak measurements are reported in `notes` and not applied.
 
 ## Rules that keep the edit human
+
+* **Ask what the reference actually does before inventing a technique.** "Objects appearing in place" in a client's words meant
+  real-time placements cut at the waits (the reference), not a stop-motion montage. Measure the reference (shots, median shot length,
+  added SFX, title) with `reference` and the contact sheets before cutting.
 
 * The basics first: clean cuts in silence, natural pauses kept (sentence ≈0.34-0.5 s), audible voice, readable captions.
 * One idea per effect. Zoom only on emphasis (≤5-7/min, ≤1.12×, eased); SFX only where a request exists; no transition

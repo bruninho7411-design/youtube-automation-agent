@@ -1,0 +1,106 @@
+{
+  "name": "dra-vanessa-natural",
+  "client": "Dra. Vanessa (dermatologista, lifestyle)",
+  "scope": "Only for this client's videos. Never merged into other profiles.",
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "platform": "reels",
+  "rules": [
+    "Naturalidade acima de retenção: na dúvida entre manter e cortar, mantenha.",
+    "Nenhum filtro de beleza, suavização, nitidez artificial, LUT, grading estético ou saturação extra. Nenhuma alteração facial.",
+    "HDR do iPhone (HLG/Dolby Vision): conversão padrão com branco de referência 203 nits (hable), sem mobius 1000, sem eq/colorbalance.",
+    "Uma única compressão com perda: peças intermediárias sem perda (FFV1), final x264 crf 14 tune film.",
+    "Falas completas, pausas naturais, gestos e interação com a câmera preservados; cortar só erro evidente, repetição e tempo morto longo.",
+    "Organização no estilo da referência (Duda, @mariaeduardapdsouza, reel Dekg7Tkt679): câmera fixa, cada objeto colocado em TEMPO REAL; o corte só remove a espera entre um item e outro. Nada de quadro congelado/stop-motion nem micro-cortes de 0,3-0,7 s. A prateleira 'se enche' de um corte para o outro porque a posição da câmera é a mesma.",
+    "Ritmo da referência: 19 planos em 2:24 (mediana 4,5 s; um plano de 48 s). Introdução falada natural, sem cortes.",
+    "Sem efeitos sonoros adicionados e sem música: a referência usa só a voz e os sons naturais dos objetos. Sem zoom, sem whoosh, sem legendas (salvo pedido).",
+    "Título como na referência: serifa (Playfair Display) creme-manteiga #F4E9BA, minúsculas, última linha em itálico, 4 estrelinhas pequenas; entra palavra por palavra (~0,2 s por palavra) num espaço vazio do quadro, nunca sobre o rosto; some antes de ~9 s.",
+    "Duração: até 3:00 (limite do Reels). Para caber, tirar primeiro tempo morto e espera, nunca fala."
+  ],
+  "planner": {
+    "fillers": {
+      "pt": []
+    },
+    "pause": {
+      "natural_max": 1.2,
+      "sentence_keep": 0.8,
+      "clause_keep": 0.6,
+      "mid_keep": 0.5,
+      "join_keep_sentence": 0.6,
+      "join_keep_other": 0.35,
+      "dramatic_keep": 1.2,
+      "dead_air_over": 1.5,
+      "dead_air_keep": 0.7
+    },
+    "cut": {
+      "head_pad": 0.2,
+      "tail_pad": 0.45
+    },
+    "repeat": {
+      "similarity": 0.92,
+      "min_words": 4
+    },
+    "acoustic_filler": {
+      "enabled": false
+    },
+    "zoom": {
+      "enabled": false,
+      "jumpcut_punch_enabled": false
+    },
+    "sfx": {
+      "enabled": false,
+      "per_min_max": 0,
+      "gain_db": -30.0
+    }
+  },
+  "captions": {
+    "enabled": false
+  },
+  "visual": {
+    "supersample": 1.0,
+    "color": {
+      "auto": false
+    },
+    "hdr_to_sdr": {
+      "mode": "sdr",
+      "tonemap": "hable",
+      "npl": 203
+    }
+  },
+  "audio": {
+    "denoise": "none",
+    "voice_chain": false,
+    "music": {
+      "rel_lufs": -24.0
+    },
+    "target_lufs": -14.0,
+    "true_peak_db": -2.0
+  },
+  "render": {
+    "crf": 14,
+    "preset": "slow",
+    "tune": "film",
+    "crf_hdr": 16
+  },
+  "review": {
+    "max_zoom": 1.0,
+    "max_sfx_per_min": 3
+  },
+  "reference": {
+    "name": "duda-mesa-de-cabeceira",
+    "url": "https://www.instagram.com/reel/Dekg7Tkt679/",
+    "measured": {
+      "duration_s": 144.7,
+      "shots_thr15": 19,
+      "median_shot_s": 4.5,
+      "longest_shot_s": 48.5,
+      "speech_coverage": "~75%",
+      "added_sfx": "none detected (16 transients outside speech, all object handling)",
+      "loudness_lufs": -15.3,
+      "title": "serif cream-butter, lowercase, last line italic, sparkles, word-by-word reveal, 3.5-8 s, empty area beside subject"
+    }
+  }
+}

@@ -159,3 +159,18 @@ class MiscTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ClientProfileTests(unittest.TestCase):
+    def test_client_profile_is_isolated_and_strict(self):
+        base = config.load("shorts-vertical")
+        cli = config.load("clients/dra-vanessa-natural")
+        self.assertFalse(cli["planner"]["zoom"]["enabled"])
+        self.assertFalse(cli["visual"]["color"]["auto"])
+        self.assertFalse(cli["audio"]["voice_chain"])
+        self.assertEqual(cli["visual"]["hdr_to_sdr"]["npl"], 203)
+        # loading the client profile must not leak into the defaults used for everybody else
+        again = config.load("shorts-vertical")
+        self.assertTrue(again["planner"]["zoom"]["enabled"])
+        self.assertTrue(again["visual"]["color"]["auto"])
+        self.assertEqual(base, again)

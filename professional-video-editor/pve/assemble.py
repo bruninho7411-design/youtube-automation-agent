@@ -32,13 +32,24 @@ def is_hdr(src: str) -> bool:
     return cp.stdout.decode().strip() in HDR_TRANSFERS
 
 
-def tonemap_chain(hdr: bool, size: tuple[int, int] | None, grade: str | None) -> str:
-    """HDR (HLG/PQ) -> SDR BT.709 with a soft shoulder (mobius keeps skin natural), optional resize in the same pass."""
+def tonemap_chain(hdr: bool, size: tuple[int, int] | None, grade: str | None, color: dict | None = None) -> str:
+    """Source -> delivery colour. ``color``:
+       {"mode": "sdr", "tonemap": "hable", "npl": 203}  HLG/PQ -> BT.709 with HLG reference white (203 nits) at SDR 100 %:
+                                                        mid-tones (skin) keep the camera's contrast, only highlights roll off.
+       {"mode": "sdr", "tonemap": "mobius", "npl": 1000} the old default: darkens and flattens skin (rejected by a client).
+       {"mode": "hdr"}                                    keep HLG/BT.2020 10-bit untouched (only resize).
+    No grade is applied unless ``grade`` is given explicitly."""
+    color = color or {"mode": "sdr", "tonemap": "hable", "npl": 203}
     parts = []
+    if hdr and color.get("mode") == "hdr":
+        if size:
+            parts.append(f"zscale=w={size[0]}:h={size[1]}:filter=lanczos")
+        parts.append("format=yuv420p10le")
+        return ",".join(parts)
     if hdr:
         rs = f"w={size[0]}:h={size[1]}:filter=lanczos:" if size else ""
-        parts += [f"zscale={rs}t=linear:npl=1000", "format=gbrpf32le", "zscale=p=bt709", "tonemap=tonemap=mobius:desat=0",
-                  "zscale=t=bt709:m=bt709:r=tv"]
+        parts += [f"zscale={rs}t=linear:npl={color.get('npl', 203)}", "format=gbrpf32le", "zscale=p=bt709",
+                  f"tonemap=tonemap={color.get('tonemap', 'hable')}:desat=0", "zscale=t=bt709:m=bt709:r=tv"]
     elif size:
         parts.append(f"scale={size[0]}:{size[1]}:flags=lanczos")
     parts.append("format=yuv420p")
@@ -47,34 +58,42 @@ def tonemap_chain(hdr: bool, size: tuple[int, int] | None, grade: str | None) ->
     return ",".join(parts)
 
 
+def _color_tags(hdr_out: bool) -> list[str]:
+    if hdr_out:
+        return ["-pix_fmt", "yuv420p10le", "-colorspace", "bt2020nc", "-color_primaries", "bt2020", "-color_trc", "arib-std-b67", "-color_range", "tv"]
+    return ["-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
+
+
 def _zexpr(z0: float, z1: float, dur: float) -> str:
     x = f"clip(t/{dur:.4f},0,1)"
     return f"({z0:.5f}+({z1 - z0:.5f})*({x}*{x}*(3-2*{x})))"
 
 
-def render_piece(src: str, hdr: bool, clip: dict, idx: int, out: Path, W: int, H: int, grade: str | None, crf: int = 11) -> dict:
+def render_piece(src: str, hdr: bool, clip: dict, idx: int, out: Path, W: int, H: int, grade: str | None, crf: int = 11,
+                 color: dict | None = None, lossless: bool = True) -> dict:
     n = max(1, round((clip["src_out"] - clip["src_in"]) * FPS))
     dur = n / FPS
     kind = clip.get("kind", "talk")
     z0, z1 = clip.get("zoom", [1.0, 1.0])
     ss = f"{clip['src_in']:.4f}"
     if kind == "hold":
-        vf = f"fps={FPS},{tonemap_chain(hdr, (W, H), grade)},trim=end_frame=1,loop=loop={n - 1}:size=1:start=0,setpts=N/({FPS}*TB)"
+        vf = f"fps={FPS},{tonemap_chain(hdr, (W, H), grade, color)},trim=end_frame=1,loop=loop={n - 1}:size=1:start=0,setpts=N/({FPS}*TB)"
         if abs(z1 - z0) > 1e-6:
             raise PveError("a held frame cannot zoom")
     elif abs(z1 - z0) > 1e-6 or z0 != 1.0:
         zz = _zexpr(z0, z1, dur)
         # scale straight from the master (never upscale), crop to the frame, then tone-map: sharp and sub-pixel smooth
         vf = (f"fps={FPS},scale=w='2*trunc({W}*{zz}/2)':h='2*trunc({H}*{zz}/2)':eval=frame:flags=lanczos,"
-              f"crop={W}:{H}:x='(iw-{W})/2':y='(ih-{H})/2',{tonemap_chain(hdr, None, grade)}")
+              f"crop={W}:{H}:x='(iw-{W})/2':y='(ih-{H})/2',{tonemap_chain(hdr, None, grade, color)}")
     else:
-        vf = f"fps={FPS},{tonemap_chain(hdr, (W, H), grade)}"
+        vf = f"fps={FPS},{tonemap_chain(hdr, (W, H), grade, color)}"
     au = clip.get("audio", {})
     g = au.get("gain_db", 0.0)
     af = f"atrim=end={dur:.5f},asetpts=PTS-STARTPTS,volume={g}dB,apad=whole_dur={dur:.5f},afade=t=in:st=0:d=0.006,afade=t=out:st={max(0, dur - 0.006):.5f}:d=0.006"
     cmd = [ffmpeg_bin(), "-v", "error", "-y", "-ss", ss, "-i", src, "-vf", vf, "-af", af, "-frames:v", str(n), "-r", str(FPS),
-           "-c:v", "libx264", "-crf", str(crf), "-preset", "veryfast", "-pix_fmt", "yuv420p", "-colorspace", "bt709",
-           "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", str(out)]
+           *(["-c:v", "ffv1", "-level", "3", "-g", "1"] if lossless else ["-c:v", "libx264", "-crf", str(crf), "-preset", "veryfast"]),
+           *_color_tags(hdr and (color or {}).get("mode") == "hdr"),
+           "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", str(out)]
     run(cmd, timeout=3600)
     return {"frames": n, "dur": dur, "file": str(out)}
 
@@ -91,7 +110,8 @@ def output_offsets(tl: dict, frames: list[int]) -> list[float]:
     return offs
 
 
-def assemble(tl: dict, cfg: dict, workdir: str | Path, out_path: str | Path, *, draft: bool = False, grade: str | None = None) -> dict[str, Any]:
+def assemble(tl: dict, cfg: dict, workdir: str | Path, out_path: str | Path, *, draft: bool = False, grade: str | None = None,
+             color: dict | None = None) -> dict[str, Any]:
     wd = Path(workdir)
     wd.mkdir(parents=True, exist_ok=True)
     src = tl["source"]["path"]
@@ -101,14 +121,14 @@ def assemble(tl: dict, cfg: dict, workdir: str | Path, out_path: str | Path, *, 
     hdr = is_hdr(src)
     pieces = []
     for i, c in enumerate(tl["clips"]):
-        p = wd / f"piece_{i:03d}.mov"
-        key = json.dumps([c, W, H, grade, hdr], sort_keys=True)
+        p = wd / f"piece_{i:03d}.mkv"
+        key = json.dumps([c, W, H, grade, hdr, color, "ffv1"], sort_keys=True)
         marker = p.with_suffix(".key")
         if p.exists() and marker.exists() and marker.read_text() == key:
             n = max(1, round((c["src_out"] - c["src_in"]) * FPS))
             pieces.append({"frames": n, "dur": n / FPS, "file": str(p), "cached": True})
             continue
-        pieces.append(render_piece(src, hdr, c, i, p, W, H, grade))
+        pieces.append(render_piece(src, hdr, c, i, p, W, H, grade, color=color))
         marker.write_text(key)
     frames = [p["frames"] for p in pieces]
     offs = output_offsets(tl, frames)
@@ -141,16 +161,25 @@ def assemble(tl: dict, cfg: dict, workdir: str | Path, out_path: str | Path, *, 
         inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{o['t1'] + 0.5:.3f}", "-i", o["image"]]
         f = o.get("fade", 0.5)
         sc = f"scale={W}:{H}," if draft else ""
-        fc.append(f"[{k}:v]{sc}format=rgba,fade=t=in:st={o['t0']:.3f}:d={f}:alpha=1,fade=t=out:st={o['t1'] - f:.3f}:d={f}:alpha=1[ov{o_i}]")
+        conv = ("zscale=transferin=iec61966-2-1:primariesin=bt709:t=arib-std-b67:p=bt2020:npl=203,format=rgba," if (hdr and (color or {}).get("mode") == "hdr") else "")
+        fc.append(f"[{k}:v]{sc}{conv}format=rgba,fade=t=in:st={o['t0']:.3f}:d={f}:alpha=1,fade=t=out:st={o['t1'] - f:.3f}:d={f}:alpha=1[ov{o_i}]")
         fc.append(f"[{vlast}][ov{o_i}]overlay=0:0:eof_action=pass:format=auto[ovo{o_i}]")
         vlast, k = f"ovo{o_i}", k + 1
     fc.append(f"[{vlast}]format=yuv420p[vout]")
-    (wd / "join_graph.txt").write_text(";\n".join(fc), encoding="utf-8")
     vid, aud = wd / "video_joined.mp4", wd / "audio_joined.wav"
-    crf = 24 if draft else cfg["render"]["crf"]
+    hdr_out = hdr and (color or {}).get("mode") == "hdr"
+    rc = cfg["render"]
+    if hdr_out:
+        venc = ["-c:v", "libx265", "-preset", "slow" if not draft else "fast", "-crf", str(rc.get("crf_hdr", 16)), "-tag:v", "hvc1",
+                "-x265-params", "colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc:range=limited:aq-mode=3:no-sao=1"]
+    else:
+        venc = ["-c:v", "libx264", "-crf", str(24 if draft else rc["crf"]), "-preset", "veryfast" if draft else rc["preset"]]
+        if rc.get("tune"):
+            venc += ["-tune", rc["tune"]]
+    fc[-1] = fc[-1].replace("format=yuv420p[vout]", f"format={'yuv420p10le' if hdr_out else 'yuv420p'}[vout]")
+    (wd / "join_graph.txt").write_text(";\n".join(fc), encoding="utf-8")
     run([ffmpeg_bin(), "-v", "error", "-y", *inputs, "-filter_complex_script", str(wd / "join_graph.txt"), "-map", "[vout]", "-an", "-r", str(FPS),
-         "-c:v", "libx264", "-crf", str(crf), "-preset", "veryfast" if draft else cfg["render"]["preset"], "-pix_fmt", "yuv420p",
-         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", str(vid)], timeout=14400)
+         *venc, *_color_tags(hdr_out), "-movflags", "+faststart", str(vid)], timeout=14400)
     a_inputs = []
     for p in pieces:
         a_inputs += ["-i", p["file"]]
@@ -176,7 +205,8 @@ def assemble(tl: dict, cfg: dict, workdir: str | Path, out_path: str | Path, *, 
         t = offs[s["clip"]] + s["at"] - s.get("peak_s", 0.0)
         sfx.append({**s, "t_out": round(t, 4)})
     mix_in = ["-i", str(aud)]
-    parts = [f"[0:a]{chain}[voice]"]
+    vc = tl["audio"].get("voice_chain", True)
+    parts = [f"[0:a]{chain if vc else 'anull'}[voice]"]
     labs = ["[voice]"]
     for j, s in enumerate(sfx):
         mix_in += ["-i", s["file"]]
